@@ -1,50 +1,137 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+  同步影响报告
+  ============
+  版本变更: 1.0.0 → 1.1.0 (新增原则 + 实质性修订)
+  修改的原则:
+    - III. 用户体验一致性 → III. 用户体验（修订：强调中文界面与
+      frontend-design 技能，移除部分过细的无障碍指标）
+    - IV. 性能需求（放宽：移除硬性 LCP/FID/包体积阈值，改为合理即可）
+  新增原则:
+    - V. 数据驱动
+    - VI. 简洁实用
+  新增章节: 无
+  移除章节: 无
+  模板同步状态:
+    - .specify/templates/plan-template.md ⚠ 待更新（宪法检查门控需对齐新原则）
+    - .specify/templates/spec-template.md ⚠ 待更新（成功标准需纳入数据驱动指标）
+    - .specify/templates/tasks-template.md ⚠ 待更新（收尾阶段需体现数据准确性审查）
+  待办事项: 无
+-->
 
-## Core Principles
+# 酒店点评分析平台 项目宪法
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## 核心原则
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### I. 代码质量
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- 所有代码 MUST 遵循统一的代码风格规范（ESLint / Prettier），
+  提交前 MUST 通过 lint 检查，不得存在未处理的警告。
+- 函数与模块 MUST 保持单一职责，单个函数不得超过 50 行有效代码。
+- 公共 API 与复杂业务逻辑 MUST 附带清晰的中文注释，说明意图而非实现细节。
+- 代码审查 MUST 在合并前完成，审查重点包括：可读性、可维护性、安全性。
+- 严禁硬编码敏感信息（API 密钥、数据库凭证等），MUST 使用环境变量或密钥管理服务。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**理由**: 本项目涉及用户评论数据的采集、分析与展示，代码质量直接影响
+数据处理的准确性与系统的长期可维护性。
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. 测试标准
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+- 核心业务逻辑（数据解析、评分计算、分类汇总）MUST 具备单元测试，
+  覆盖率不得低于 80%。
+- 数据库查询与 InsForge 后端交互 MUST 编写集成测试，
+  验证真实数据流而非模拟数据。
+- 前端关键用户流程（搜索、筛选、详情查看）MUST 具备端到端测试。
+- 测试 MUST 在 CI 流水线中自动执行，测试未通过时 MUST 阻止合并。
+- 测试用例 MUST 使用中文描述测试意图，便于团队理解。
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**理由**: 酒店点评数据包含多种字段（评分、分类、情感分析结果等），
+数据处理链路较长，自动化测试是保障数据准确性的关键手段。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### III. 用户体验
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- 所有界面 MUST 使用简体中文，包括导航、标签、提示信息、错误消息。
+- 前端设计 MUST 遵循 frontend-design 技能规范，确保视觉美观、
+  布局专业、交互流畅。
+- 所有页面 MUST 遵循统一的设计系统（色彩、字体、间距、组件样式），
+  不得在页面间出现视觉风格偏差。
+- 交互反馈 MUST 及时：加载状态、错误提示、空数据状态均 MUST 有明确的
+  视觉提示。
+- 响应式设计 MUST 覆盖桌面端与移动端，核心功能在两种视口下 MUST 完整可用。
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+**理由**: 本平台面向酒店管理者与潜在住客，中文界面与美观设计直接影响
+平台的可信度与用户留存。
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### IV. 性能需求
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+- 页面加载与 API 响应 SHOULD 保持合理的速度，避免明显的卡顿或等待。
+- 数据列表页 SHOULD 支持分页或虚拟滚动，避免一次性渲染过多记录。
+- 图片 SHOULD 使用懒加载，避免不必要的带宽消耗。
+- 大数据集操作（CSV 导入/导出、批量分析）MUST 使用异步处理，
+  不得阻塞用户界面。
+
+**理由**: 性能要求以用户感知流畅为准，不设硬性阈值，避免过度优化
+带来的工程复杂度。
+
+### V. 数据驱动（非协商）
+
+- 所有数据可视化（图表、统计面板、排行榜）MUST 准确反映真实数据，
+  禁止使用虚构数据或占位数据上线。
+- AI 生成的回答、摘要、分析结论 MUST 基于真实评论内容，
+  MUST 展示引用来源（原始评论文本或评论 ID），禁止幻觉。
+- 数据展示 MUST 标注数据来源、统计口径与时间范围，
+  用户 MUST 能追溯任何聚合数据到原始评论。
+- 评论分类、情感分析等 LLM 输出字段 MUST 保留原始结果，
+  前端展示时不得篡改或选择性隐藏。
+- 当数据不足以支撑某项分析时，MUST 明确告知用户「数据不足」，
+  禁止强行生成结论。
+
+**理由**: 本平台的核心价值在于为决策提供可信的数据支撑，任何数据失真
+或 AI 幻觉都将直接损害平台公信力。
+
+### VI. 简洁实用
+
+- 优先使用框架与平台的内置功能（InsForge 内置 API、浏览器原生 API），
+  禁止引入功能重叠的第三方库。
+- 禁止过度工程化：不得为假设性需求预建抽象层、配置系统或插件架构。
+- 三行相似代码优于一个过早抽象，仅在重复超过三处时考虑提取公共逻辑。
+- 文件结构 MUST 扁平直观，避免不必要的嵌套目录。
+- 每个功能模块 SHOULD 能在 5 分钟内被新开发者理解其职责与边界。
+
+**理由**: 作为实验课项目，开发周期有限，简洁的代码结构能最大化
+开发效率并降低维护成本。
+
+## 技术栈与约束
+
+- **前端**: HTML/CSS/JavaScript，遵循 frontend-design 技能规范
+- **后端**: InsForge 平台（数据库、边缘函数、存储、认证）
+- **数据源**: 携程酒店点评 CSV 数据（含 LLM 分析结果字段）
+- **语言要求**: 项目内所有文档、注释、测试描述、用户界面文案
+  MUST 使用简体中文
+- **版本控制**: Git，主分支保护，功能分支开发
+- **部署**: 通过 InsForge CLI 管理部署流程
+
+## 开发工作流
+
+- 功能开发 MUST 基于功能分支，分支命名格式: `feature/功能描述`
+- 代码合并前 MUST 通过以下门控:
+  1. lint 检查通过
+  2. 所有测试通过
+  3. 代码审查批准
+  4. 构建成功
+- 每次合并 MUST 附带清晰的中文提交信息，格式:
+  `类型: 简要描述`（类型包括 feat/fix/docs/refactor/test/perf）
+- 数据准确性审查 MUST 纳入代码审查流程，确保可视化与 AI 输出
+  符合「数据驱动」原则
+
+## 治理
+
+- 本宪法是项目开发的最高准则，所有设计决策与代码实现 MUST 符合上述原则。
+- 修订流程: 提出修订提案 → 团队讨论 → 更新宪法文档 → 同步更新依赖模板。
+- 版本策略遵循语义化版本:
+  - MAJOR: 原则的不兼容变更或移除
+  - MINOR: 新增原则或实质性扩展
+  - PATCH: 措辞修订、拼写修正、非语义调整
+- 合规审查: 每次代码审查 MUST 验证变更是否符合宪法原则，
+  违反时 MUST 在审查中标注并要求修正。
+
+**版本**: 1.1.0 | **制定日期**: 2026-04-01 | **最后修订日期**: 2026-04-01
