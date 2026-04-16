@@ -46,6 +46,8 @@ npm run lint         # ESLint 检查
 ## Active Technologies
 - TypeScript 5.x / Next.js 16.2 (App Router) + @insforge/sdk, Tailwind CSS, React 19 (002-fix-review-browser)
 - InsForge PostgreSQL (通过 @insforge/sdk 查询) (002-fix-review-browser)
+- Python 3.10+ / Jupyter Notebook, ChromaDB, DashScope API (003-rag-qa-system)
 
 ## Recent Changes
 - 002-fix-review-browser: Added TypeScript 5.x / Next.js 16.2 (App Router) + @insforge/sdk, Tailwind CSS, React 19
+- 003-rag-qa-system: RAG 问答系统，ChromaDB 本地向量库 + BM25 + 四路召回 + RRF + Qwen3-Rerank + 流式生成

@@ -26,3 +26,7 @@ Thumbs.db
 *.swp
 *.tmp
 tsconfig.tsbuildinfo
+/RAG_reference/
+/data/
+rag/data/chroma_db/
+rag/data/bm25_index.pkl

@@ -1,0 +1,10 @@
+chromadb
+dashscope
+python-dotenv
+jieba
+nltk
+openai
+pandas
+tqdm
+pytest
+pytest-cov
